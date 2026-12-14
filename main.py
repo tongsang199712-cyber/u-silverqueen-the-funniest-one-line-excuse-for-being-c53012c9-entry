@@ -9,12 +9,13 @@ dry twist (the elevator was lonely) instead of a traffic cliche.
 
 from pathlib import Path
 
-ENTRY = "Sorry I'm late — my elevator stopped at every floor to collect nobody, apparently too lonely to ride down alone."
+ENTRY = "Sorry I'm late — my elevator stopped at every floor for nobody, too lonely to ride down alone."
+MAX_CHARS = 140
 
 
 def main() -> None:
     text = ENTRY.strip()
-    assert 1 <= len(text) <= 140, len(text)
+    assert 1 <= len(text) <= MAX_CHARS, len(text)
     assert text and not text.isspace()
     assert "\n" not in text
     text.encode("utf-8")
